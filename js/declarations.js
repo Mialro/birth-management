@@ -138,54 +138,47 @@ const DECLARATIONS = [
 
 function displayDeclarations(){
     const LISTS = DECLARATIONS.map((declaration) => {
-        return `
-            <tr>
-                <td>
-                    <span>${declaration.registered}</span>
-                </td>
-                <td>
-                    <span class="d-block">${declaration.fatherParent.firstName}</span>
-                    <span class="d-block">${declaration.fatherParent.lastName}</span>
-                    <span class="d-block">${declaration.fatherParent.email}</span>
-                    <span class="d-block">${declaration.fatherParent.phone}</span>
-                    <span class="d-block">${declaration.fatherParent.address}</span>
-                </td>
-                <td>
-                    <span class="d-block">${declaration.motherParent.firstName}</span>
-                    <span class="d-block">${declaration.motherParent.lastName}</span>
-                    <span class="d-block">${declaration.motherParent.email}</span>
-                    <span class="d-block">${declaration.motherParent.phone}</span>
-                    <span class="d-block">${declaration.motherParent.address}</span>
-                </td>
-                <td>
-                    <span class="d-block">${declaration.child.firstName}</span>
-                    <span class="d-block">${declaration.child.lastName}</span>
-                    <span class="d-block">${declaration.child.gender}</span>
-                    <span class="d-block">${declaration.child.birthDate}</span>
-                </td>
-                <td>
-                    <span>${declaration.others}</span>
-                </td>
-                
-            </tr>
-        `
+      
+      const {
+        fatherParent: {firstName:fatherFirstName, lastName:fatherLastName, email:fatherEmail, phone:fatherPhone, address:fatherAddress}, 
+        motherParent: {firstName:motherFirstName, lastName:motherLastName, email:motherEmail, phone:motherPhone, address:motheraddress}, 
+        child: {firstName:childFirstName, lastName:childLastName, gender, birthDate}, 
+        registered, 
+        others
+      } = declaration
+
+      return `
+          <tr>
+              <td>
+                  <span>${registered}</span>
+              </td>
+              <td>
+                  <span class="d-block">${fatherFirstName}</span>
+                  <span class="d-block">${fatherLastName}</span>
+                  <span class="d-block">${fatherEmail}</span>
+                  <span class="d-block">${fatherPhone}</span>
+                  <span class="d-block">${fatherAddress}</span>
+              </td>
+              <td>
+                  <span class="d-block">${motherFirstName}</span>
+                  <span class="d-block">${motherLastName}</span>
+                  <span class="d-block">${motherEmail}</span>
+                  <span class="d-block">${motherPhone}</span>
+                  <span class="d-block">${motheraddress}</span>
+              </td>
+              <td>
+                  <span class="d-block">${childFirstName}</span>
+                  <span class="d-block">${childLastName}</span>
+                  <span class="d-block">${gender}</span>
+                  <span class="d-block">${birthDate}</span>
+              </td>
+              <td>
+                  <span>${others}</span>
+              </td>
+              
+          </tr>
+      `
     })
-
-    console.log(LISTS);
-    
-    //document.getElementById("declarations").innerHTML = LISTS.join("")
-
-    // document.getElementById("declarations").innerHTML = [
-    //   `
-    //     <tr>
-    //     <td>Registered date</td>
-    //     <td>Father Details</td>
-    //     <td>Mother Details</td>
-    //     <td>Child Details</td>
-    //     <td>Other</td>
-    //   </tr>`,
-    //     ...LISTS
-    // ].join("")
 
     document.getElementById("tbody").innerHTML = LISTS.join("")
 
