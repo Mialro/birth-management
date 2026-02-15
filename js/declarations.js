@@ -137,49 +137,62 @@ const DECLARATIONS = [
 ]
 
 function displayDeclarations(){
-    const LISTS = DECLARATIONS.map((declaration) => {
-      
-      const {
-        fatherParent: {firstName:fatherFirstName, lastName:fatherLastName, email:fatherEmail, phone:fatherPhone, address:fatherAddress}, 
-        motherParent: {firstName:motherFirstName, lastName:motherLastName, email:motherEmail, phone:motherPhone, address:motheraddress}, 
-        child: {firstName:childFirstName, lastName:childLastName, gender, birthDate}, 
-        registered, 
-        others
-      } = declaration
-
-      return `
-          <tr>
-              <td>
-                  <span>${registered}</span>
-              </td>
-              <td>
-                  <span class="d-block">${fatherFirstName}</span>
-                  <span class="d-block">${fatherLastName}</span>
-                  <span class="d-block">${fatherEmail}</span>
-                  <span class="d-block">${fatherPhone}</span>
-                  <span class="d-block">${fatherAddress}</span>
-              </td>
-              <td>
-                  <span class="d-block">${motherFirstName}</span>
-                  <span class="d-block">${motherLastName}</span>
-                  <span class="d-block">${motherEmail}</span>
-                  <span class="d-block">${motherPhone}</span>
-                  <span class="d-block">${motheraddress}</span>
-              </td>
-              <td>
-                  <span class="d-block">${childFirstName}</span>
-                  <span class="d-block">${childLastName}</span>
-                  <span class="d-block">${gender}</span>
-                  <span class="d-block">${birthDate}</span>
-              </td>
-              <td>
-                  <span>${others}</span>
-              </td>
-              
-          </tr>
-      `
-    })
-
+    const LISTS = DECLARATIONS.map(mapping)
     document.getElementById("tbody").innerHTML = LISTS.join("")
 
+}
+
+function searchBirth(){
+  const inputSearch = document.getElementById("searchInput").value
+  
+  const RESULT_SEARCH = DECLARATIONS.filter(({child}) => {
+    return child.lastName.toLowerCase().indexOf(inputSearch.toLowerCase()) > -1
+  })
+
+  const RESULT = RESULT_SEARCH.map(mapping)
+
+  document.getElementById("tbody").innerHTML = RESULT.join("")
+  
+}
+
+function mapping(declaration){    
+  const {
+    fatherParent: {firstName:fatherFirstName, lastName:fatherLastName, email:fatherEmail, phone:fatherPhone, address:fatherAddress}, 
+    motherParent: {firstName:motherFirstName, lastName:motherLastName, email:motherEmail, phone:motherPhone, address:motheraddress}, 
+    child: {firstName:childFirstName, lastName:childLastName, gender, birthDate}, 
+    registered, 
+    others
+  } = declaration
+
+  return `
+      <tr>
+          <td>
+              <span>${registered}</span>
+          </td>
+          <td>
+              <span class="d-block">${fatherFirstName}</span>
+              <span class="d-block">${fatherLastName}</span>
+              <span class="d-block">${fatherEmail}</span>
+              <span class="d-block">${fatherPhone}</span>
+              <span class="d-block">${fatherAddress}</span>
+          </td>
+          <td>
+              <span class="d-block">${motherFirstName}</span>
+              <span class="d-block">${motherLastName}</span>
+              <span class="d-block">${motherEmail}</span>
+              <span class="d-block">${motherPhone}</span>
+              <span class="d-block">${motheraddress}</span>
+          </td>
+          <td>
+              <span class="d-block">${childFirstName}</span>
+              <span class="d-block">${childLastName}</span>
+              <span class="d-block">${gender}</span>
+              <span class="d-block">${birthDate}</span>
+          </td>
+          <td>
+              <span>${others}</span>
+          </td>
+          
+      </tr>
+  `
 }
