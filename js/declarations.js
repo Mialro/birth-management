@@ -175,15 +175,18 @@ function displayDeclarations(){
     
     //document.getElementById("declarations").innerHTML = LISTS.join("")
 
-    document.getElementById("declarations").innerHTML = [
-      `
-        <tr>
-        <td>Registered date</td>
-        <td>Father Details</td>
-        <td>Mother Details</td>
-        <td>Child Details</td>
-        <td>Other</td>
-      </tr>`,
-        ...LISTS
-    ].join("")
+    // document.getElementById("declarations").innerHTML = [
+    //   `
+    //     <tr>
+    //     <td>Registered date</td>
+    //     <td>Father Details</td>
+    //     <td>Mother Details</td>
+    //     <td>Child Details</td>
+    //     <td>Other</td>
+    //   </tr>`,
+    //     ...LISTS
+    // ].join("")
+
+    document.getElementById("tbody").innerHTML = LISTS.join("")
+
 }
