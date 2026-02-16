@@ -155,6 +155,24 @@ function searchBirth(){
   
 }
 
+let sort = "ASC"
+
+function sortByDate(){
+  if(sort === "ASC"){
+    sort = "DESC"
+    const SORTED_ARRAY = DECLARATIONS.sort((a, b) => {
+      return new Date(a.registered.split(" ")[0]) - new Date(b.registered.split(" ")[0])
+    }).map(mapping)
+    document.getElementById("tbody").innerHTML = SORTED_ARRAY.join("")
+  }else{
+    sort = "ASC"
+    const SORTED_ARRAY = DECLARATIONS.sort((a, b) => {
+      return new Date(b.registered.split(" ")[0]) - new Date(a.registered.split(" ")[0])
+    }).map(mapping)
+    document.getElementById("tbody").innerHTML = SORTED_ARRAY.join("")
+  }
+}
+
 function mapping(declaration){    
   const {
     fatherParent: {firstName:fatherFirstName, lastName:fatherLastName, email:fatherEmail, phone:fatherPhone, address:fatherAddress}, 
@@ -167,7 +185,7 @@ function mapping(declaration){
   return `
       <tr>
           <td>
-              <span>${registered}</span>
+              <span>${registered.split(" ")[0]}</span>
           </td>
           <td>
               <span class="d-block">${fatherFirstName}</span>
@@ -187,7 +205,9 @@ function mapping(declaration){
               <span class="d-block">${childFirstName}</span>
               <span class="d-block">${childLastName}</span>
               <span class="d-block">${gender}</span>
-              <span class="d-block">${birthDate}</span>
+          </td>
+          <td>
+              <span class="d-block">${birthDate.split(" ")[0]}</span>
           </td>
           <td>
               <span>${others}</span>
